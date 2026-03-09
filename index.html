@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NRZ Tournament | Xenora E-Sports</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --bg-dark: #020617;
+            --card-bg: #0f172a;
+            --accent-blue: #2563eb;
+            --text-gray: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at top, #0f172a, #020617);
+            color: white;
+            display: flex;
+            justify-content: center;
+            padding: 40px 15px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+        }
+
+        .logo-wrapper {
+            width: 160px;
+            height: 160px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            padding: 10px;
+            border-radius: 30px;
+            box-shadow: 0 0 30px rgba(37, 99, 235, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #3b82f6;
+        }
+
+        .text-logo {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(145deg, #0b1120, #1a2639);
+            border-radius: 22px;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .text-logo .xenora {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #60a5fa, #2563eb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+        }
+
+        .text-logo .e-sports {
+            font-size: 14px;
+            font-weight: 600;
+            color: #94a3b8;
+            letter-spacing: 1px;
+            margin: 2px 0;
+        }
+
+        .text-logo .tournament {
+            font-size: 16px;
+            font-weight: 700;
+            color: #f97316;
+            letter-spacing: 1px;
+            border-top: 1px dashed #3b82f6;
+            border-bottom: 1px dashed #3b82f6;
+            padding: 4px 0;
+            margin: 4px 0;
+            width: 100%;
+        }
+
+        .text-logo .app {
+            font-size: 12px;
+            font-weight: 500;
+            color: #60a5fa;
+            opacity: 0.9;
+        }
+
+        .hero-text { margin-bottom: 30px; }
+        .hero-text .country { font-size: 14px; color: var(--text-gray); letter-spacing: 2px; }
+        .hero-text h1 { font-size: 26px; margin: 10px 0; font-weight: 800; }
+        .hero-text .tags { font-size: 15px; color: #60a5fa; font-weight: 500; }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+            padding: 16px;
+            border-radius: 15px;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 700;
+            margin: 20px 0 40px;
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.4);
+            transition: 0.3s;
+        }
+
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(37, 99, 235, 0.5); }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 50px;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            padding: 25px 15px;
+            border-radius: 22px;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+        }
+
+        .icon-box-small {
+            width: 50px;
+            height: 50px;
+            margin: 0 auto 15px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .stat-card h3 { 
+            font-size: 24px; 
+            font-weight: 700; 
+            margin-bottom: 5px;
+            line-height: 1.3;
+        }
+        
+        .stat-card p { 
+            font-size: 14px; 
+            color: var(--text-gray); 
+            margin-top: 0;
+            font-weight: 500;
+        }
+
+        .dot {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+        }
+
+        .dot-blue { background: #3b82f6; box-shadow: 0 0 10px #3b82f6; }
+        .dot-green { background: #10b981; box-shadow: 0 0 10px #10b981; }
+        .dot-purple { background: #a855f7; box-shadow: 0 0 10px #a855f7; }
+        .dot-orange { background: #f97316; box-shadow: 0 0 10px #f97316; }
+        .dot-red { background: #ef4444; box-shadow: 0 0 10px #ef4444; }
+        .dot-gold { background: #eab308; box-shadow: 0 0 10px #eab308; }
+
+        .bg-blue-light { background: rgba(59, 130, 246, 0.15); color: #3b82f6; }
+        .bg-green-light { background: rgba(16, 185, 129, 0.15); color: #10b981; }
+        .bg-purple-light { background: rgba(168, 85, 247, 0.15); color: #a855f7; }
+        .bg-orange-light { background: rgba(249, 115, 22, 0.15); color: #f97316; }
+        .bg-red-light { background: rgba(239, 68, 68, 0.15); color: #ef4444; }
+        .bg-gold-light { background: rgba(234, 179, 8, 0.15); color: #eab308; }
+
+        .section-head { text-align: left; margin: 40px 0 20px; }
+        .section-head h2 { font-size: 22px; font-weight: 700; }
+        .section-head p { color: var(--text-gray); font-size: 14px; margin-top: 5px; }
+
+        .feature-card {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 24px;
+            text-align: left;
+            position: relative;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .icon-box-big {
+            width: 55px;
+            height: 55px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            font-size: 28px;
+        }
+
+        .feature-card h3 { font-size: 20px; margin-bottom: 8px; }
+        .feature-card p { font-size: 14px; color: var(--text-gray); }
+
+        .community { margin-top: 50px; }
+        .community h2 { font-size: 22px; margin-bottom: 25px; }
+        .social-icons { display: flex; justify-content: center; gap: 20px; }
+        .social-box {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #0f172a;
+            font-size: 28px;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+        .social-box:hover { transform: scale(1.1); opacity: 0.9; }
+        .yt { color: #ff0000; background: rgba(255, 0, 0, 0.1); }
+        .tg { color: #0088cc; background: rgba(0, 136, 204, 0.1); }
+        .social-box i { filter: drop-shadow(0 0 5px currentColor); }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="logo-wrapper">
+        <div class="text-logo">
+            <div class="xenora">XENORA</div>
+            <div class="e-sports">E-SPORTS</div>
+            <div class="tournament">TOURNAMENT</div>
+            <div class="app">APP</div>
+        </div>
+    </div>
+    <div class="hero-text">
+        <p class="country">বাংলাদেশের</p>
+        <h1>#১ নাম্বার গেমিং প্ল্যাটফর্ম</h1>
+        <p class="tags">খেলুন • জিতুন • উপভোগ করুন</p>
+    </div>
+
+    <!-- ✅ লিংক আপডেট করা হয়েছে -->
+    <a href="https://github.com/Azmain444/Xenora-Esports/releases/download/Xenora_Exports/xenora.e-sports_1.0.apk" class="btn" download>
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"></path></svg>
+        অ্যাপ ডাউনলোড করুন
+    </a>
+
+    <div class="grid">
+        <div class="stat-card">
+            <div class="dot dot-blue"></div>
+            <div class="icon-box-small bg-blue-light">📥</div>
+            <h3>৩০হাজার+</h3>
+            <p>Downloads</p>
+        </div>
+        <div class="stat-card">
+            <div class="dot dot-green"></div>
+            <div class="icon-box-small bg-green-light">👥</div>
+            <h3>24/7</h3>
+            <p>Support</p>
+        </div>
+        <div class="stat-card">
+            <div class="dot dot-purple"></div>
+            <div class="icon-box-small bg-purple-light">⭐</div>
+            <h3>১০হাজার+</h3>
+            <p>Regular Players</p>
+        </div>
+        <div class="stat-card">
+            <div class="dot dot-orange"></div>
+            <div class="icon-box-small bg-orange-light">🏆</div>
+            <h3>50+</h3>
+            <p>Games & Modes</p>
+        </div>
+    </div>
+
+    <div class="section-head">
+        <h2>কেন আমাদের প্ল্যাটফর্ম বেছে নিবেন?</h2>
+        <p>বাংলাদেশের সবচেয়ে বিশ্বস্ত এবং নিরাপদ গেমিং প্ল্যাটফর্ম</p>
+    </div>
+
+    <div class="feature-card">
+        <div class="dot dot-red"></div>
+        <div class="icon-box-big bg-red-light">💳</div>
+        <h3>Instant Deposits</h3>
+        <p>Deposit money instantly and start playing</p>
+    </div>
+
+    <div class="feature-card">
+        <div class="dot dot-green"></div>
+        <div class="icon-box-big bg-green-light">👛</div>
+        <h3>Instant Withdrawal</h3>
+        <p>Withdraw your winnings immediately without any delay</p>
+    </div>
+
+    <div class="feature-card">
+        <div class="dot dot-blue"></div>
+        <div class="icon-box-big bg-blue-light">🛡️</div>
+        <h3>Secure and Safe</h3>
+        <p>Your money is safe with us</p>
+    </div>
+
+    <div class="feature-card">
+        <div class="dot dot-gold"></div>
+        <div class="icon-box-big bg-gold-light">🏅</div>
+        <h3>Best Rewards</h3>
+        <p>Get the best rewards for your performance</p>
+    </div>
+
+    <p style="margin-top: 40px; color: var(--text-gray);">Download now and start playing!</p>
+    
+    <!-- ✅ দ্বিতীয় বাটনের লিংকও আপডেট করা হয়েছে -->
+    <a href="https://github.com/Azmain444/Xenora-Esports/releases/download/Xenora_Exports/xenora.e-sports_1.0.apk" class="btn" style="margin-top: 15px;" download>
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"></path></svg>
+        Download App
+    </a>
+
+    <div class="community">
+        <h2>Our Community</h2>
+        <div class="social-icons">
+            <a href="https://www.youtube.com/@XenoraE-Sportsbd" class="social-box yt" target="_blank" aria-label="YouTube">
+                <i class="fab fa-youtube"></i>
+            </a>
+            <a href="https://t.me/Xenoratourbd" class="social-box tg" target="_blank" aria-label="Telegram">
+                <i class="fab fa-telegram-plane"></i>
+            </a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
